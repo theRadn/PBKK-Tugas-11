@@ -43,6 +43,22 @@ class LlmService
     }
 
     /**
+     * Non-streaming helper for Livewire components: returns the full answer text.
+     *
+     * @param array<int, array{role: string, content: string}> $history
+     */
+    public function complete(string $prompt, array $history = []): string
+    {
+        foreach ($this->stream($prompt, null, $history) as $event) {
+            if ($event['type'] === 'result') {
+                return (string) $event['jawaban_ai'];
+            }
+        }
+
+        throw new RuntimeException('No answer received.');
+    }
+
+    /**
      * @param array<int, array{role: string, content: string}> $history
      * @return Generator<int, array<string, mixed>>
      */

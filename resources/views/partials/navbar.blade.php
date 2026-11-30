@@ -5,6 +5,7 @@
         <nav class="mx-auto">
             <ul class="flex items-center space-x-8 text-sm font-semibold">
                 <li><a href="{{ route('chat') }}">AI Chat Hub</a></li>
+                <li><a href="{{ route('soal', 1) }}">Soal Livewire</a></li>
             </ul>
         </nav>
 
